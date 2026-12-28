@@ -1,0 +1,55 @@
+
+class TreeUsingJava {
+    public static void main(String[] args) {
+        System.out.println("Try clicking the Run button.");
+        BinaryTree bt = new BinaryTree();
+        bt.insert(8);
+        bt.insert(7);
+        bt.insert(12);
+        bt.insert(9);
+        bt.insert(2);
+        bt.insert(18);
+
+        // If the Tree is formed well, below should print 9 
+        System.out.println(bt.root.right.left.data);
+        
+        
+    }
+}
+
+class BinaryTree{
+    
+    Node root; 
+
+    public void insert(int data){
+         root = recInsert(root, data);   
+    }
+
+    public Node recInsert(Node root, int data){
+        if(root == null){
+             root = new Node(); 
+            root.data= data; 
+            System.out.println("Created Root for data :"+ data);
+        }
+
+        if(data < root.data){
+            System.out.println("Sending data into lefft side :"+ data);
+            root.left = recInsert(root.left, data);            
+        }
+
+        if(data > root.data){
+            System.out.println("Sending data to the right side :"+ data);
+            root.right = recInsert(root.right, data);
+        }
+
+        return root; 
+    }
+    
+}
+
+class Node{
+    int data;
+    Node left;
+    Node right;
+
+}
