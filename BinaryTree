@@ -1,4 +1,3 @@
-/* This is another raw Binary Tree implementation. Created it to jog my DSA skill */
 package dsa.tree;
 
 import java.util.Scanner;
@@ -37,6 +36,7 @@ public class BinaryTree {
 		
 	}
 	
+	/* This is the recurring populate method which will help user to populdate data as per their choice */
 	private void recPopulate(Scanner scanner, Node root) {
 		
 		if(root == null) {
@@ -57,6 +57,41 @@ public class BinaryTree {
 		
 		recPopulate(scanner, root.left);
 		recPopulate(scanner, root.right);
+		
+	}
+
+	// main method to initiate the display of the tree. 
+	public void display() {
+		int level = 0; 
+		System.out.println("Here is the tree structure "); 
+		System.out.println(root.data); 
+		recDisplay(root, level);
+		
+	}
+
+	// recursive method to display the child nodes 
+	private void recDisplay(Node root, int level ) {
+		if(root == null) 
+			return; 
+		
+		
+		if(root.left != null) {
+			System.out.println("");
+			for(int i = 0; i<=level;i++) {
+				System.out.print("...");
+			}
+			System.out.print(root.left.data);
+			recDisplay(root.left, level+1);
+		}
+		
+		if(root.right != null) {
+			System.out.println("");
+			for(int i = 0; i<= level ; i++) {
+				System.out.print("...");
+			}
+			System.out.print(root.right.data);
+			recDisplay(root.right, level + 1);
+		}
 		
 	}
 
