@@ -1,0 +1,63 @@
+/* This is another raw Binary Tree implementation. Created it to jog my DSA skill */
+package dsa.tree;
+
+import java.util.Scanner;
+
+public class BinaryTree {
+	
+	public static class Node{
+		int data; 
+		Node left;
+		Node right;
+		
+		public Node(int data) {
+			super();
+			this.data = data;
+		}
+		
+		public Node() {
+			// Empty constructor
+		}
+		
+		
+	}
+	
+	public Node root; 
+	
+	public BinaryTree() {
+		root = new Node();
+	}
+	
+	public void populate(Scanner scanner) {
+		
+		System.out.println("Enter the root node");
+		root.data = scanner.nextInt();
+		recPopulate(scanner, root);
+		
+		
+	}
+	
+	private void recPopulate(Scanner scanner, Node root) {
+		
+		if(root == null) {
+			return;
+		}
+		
+		System.out.println("Do you want to populdate left of "+ root.data + " ?");
+		if(scanner.nextBoolean()) {
+			System.out.println("Enter the data for left of "+ root.data);
+			root.left = new Node(scanner.nextInt());
+		}
+		
+		System.out.println("Do you wnat to populdate right of  " + root.data + " ?");
+		if(scanner.nextBoolean()) {
+			System.out.println("Enter the data for the right of "+ root.data ); 
+			root.right = new Node(scanner.nextInt());
+		}
+		
+		recPopulate(scanner, root.left);
+		recPopulate(scanner, root.right);
+		
+	}
+
+}
