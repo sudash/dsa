@@ -65,12 +65,12 @@ public class BinaryTree {
 		int level = 0; 
 		System.out.println("Here is the tree structure "); 
 		System.out.println(root.data); 
-		recDisplay(root, level);
+		recursiveDisplay(root, level);
 		
 	}
 
 	// recursive method to display the child nodes 
-	private void recDisplay(Node root, int level ) {
+	private void recursiveDisplay(Node root, int level ) {
 		if(root == null) 
 			return; 
 		
@@ -81,7 +81,7 @@ public class BinaryTree {
 				System.out.print("...");
 			}
 			System.out.print(root.left.data);
-			recDisplay(root.left, level+1);
+			recursiveDisplay(root.left, level+1);
 		}
 		
 		if(root.right != null) {
@@ -90,7 +90,7 @@ public class BinaryTree {
 				System.out.print("...");
 			}
 			System.out.print(root.right.data);
-			recDisplay(root.right, level + 1);
+			recursiveDisplay(root.right, level + 1);
 		}
 		
 	}
